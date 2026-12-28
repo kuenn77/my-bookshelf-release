@@ -1,5 +1,5 @@
 // Keeps the web app on the phone so it opens without internet. A new build replaces it on the next launch
-const NOW = 'spine-5df3ec4d5d08', FONT = 'spine-font';
+const NOW = 'spine-e0a7e5600ef0', FONT = 'spine-font';
 const FILES = ['./', 'web.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 addEventListener('install', e => e.waitUntil((async () => {
   const font = await caches.open(FONT);

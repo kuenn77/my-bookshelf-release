@@ -896,6 +896,11 @@ $('update').onclick=async()=>{const b=$('update');if(busy)return;busy=b.disabled
   catch(e){b.textContent='다시 받기'}
   b.style.setProperty('--p','100%');busy=b.disabled=false};
 window.lookForUpdate();
+// A page on its way out still lies on top: a second tap on 뒤로 goes to the page now showing beneath it.
+// Taken as the finger lands, since the page can be gone before it lifts; the click that follows is then spent
+{let spent=false;addEventListener('pointerdown',e=>{spent=false;const on=[...document.querySelectorAll('dialog.on')].pop();if(!e.isPrimary||!on||on.contains(e.target)||V.open&&!V.classList.contains('on')||!document.querySelector('dialog[open]:not(.on)'))return;
+  const b=on.querySelector('.glass:not(.tmp) .gl'),r=b?.getBoundingClientRect();if(!r||e.clientX<r.left-8||e.clientX>r.right+8||e.clientY<r.top-8||e.clientY>r.bottom+8)return;b.click();spent=true},true);
+addEventListener('click',e=>{if(spent&&e.isTrusted){spent=false;e.stopPropagation();e.preventDefault()}},true)}
 // Android back: close a menu, then the page on top; false when the shelf itself is showing
 window.appBack=()=>{const m=document.querySelector('.pick.open');if(m){m.classList.remove('open');m.querySelector('[aria-expanded]')?.setAttribute('aria-expanded','false');return true}
   if(!document.querySelector('dialog[open]'))return false;[...document.querySelectorAll('dialog.on')].pop()?.querySelector('.glass:not(.tmp) .gl')?.click();return true};
