@@ -143,7 +143,7 @@
   // src/web.js
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   var installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
-  window.appVersion = async () => "3.0.1";
+  window.appVersion = async () => "3.0.2";
   window.checkUpdate = async () => "";
   window.onLook = (look) => {
     document.querySelector("meta[name=theme-color]").content = look === "dark" ? "#000000" : "#e8e8ed";
